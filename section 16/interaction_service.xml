@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- recognitionService is required, or Android will not accept the assistant. -->
+<voice-interaction-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:sessionService="com.user.agent.system.AgentSessionService"
+    android:recognitionService="com.user.agent.system.AgentRecognitionService"
+    android:supportsAssist="true" />

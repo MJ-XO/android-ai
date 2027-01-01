@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+google-genai>=2.3.0
+pydantic
+sqlite-vec
+httpx
+python-dotenv

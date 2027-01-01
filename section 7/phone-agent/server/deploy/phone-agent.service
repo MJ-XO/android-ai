@@ -1,0 +1,21 @@
+# Template: setup_linux.sh fills in the user and server folder placeholders.
+[Unit]
+Description=Phone Agent gateway
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=__USER__
+WorkingDirectory=__SERVER_DIR__
+EnvironmentFile=__SERVER_DIR__/.env
+# Loopback only. Tailscale Serve is the one way in from outside.
+ExecStart=__SERVER_DIR__/.venv/bin/uvicorn server:app --host 127.0.0.1 --port 8000
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target
